@@ -1,0 +1,8 @@
+{
+  "name": "Demo",
+  "description": "Make any video you can think of — an agentic video editor for building the story, shaping the edit, and publishing anywhere.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
