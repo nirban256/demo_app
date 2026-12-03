@@ -1,8 +1,6 @@
 {
-  "name": "Demo",
-  "description": "Make any video you can think of — an agentic video editor for building the story, shaping the edit, and publishing anywhere.",
+  "name": "Cutline Studio",
+  "description": "Direct video at the speed of thought. Assemble timelines, score rhythm, and ship 4K masters from a single prompt.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

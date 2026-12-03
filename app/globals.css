@@ -1,9 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-accent: #2563EB;
+  --color-gold-light: #8C6723;
+  --color-gold-dark: #E4C786;
+
   --color-light-primary: #004AC6;
   --color-light-on-primary: #FFFFFF;
   --color-light-primary-container: #2563EB;
@@ -74,12 +76,11 @@
   --color-dark-inverse-on-surface: #2E3039;
   --color-dark-inverse-primary: #0053DB;
 
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-headline: "Playfair Display", Georgia, serif;
-  --font-title: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-label: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -89,133 +90,329 @@
   --spacing-section: 64px;
   --spacing-page-margin: 24px;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-headline: var(--font-cormorant), Georgia, serif;
+  --font-title: var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-label: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-redhat-mono), ui-monospace, monospace;
+
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 74px;
+  --text-display-lg--letter-spacing: -0.025em;
+  --text-display-lg--font-weight: 500;
+
+  --text-display-lg-mobile: 42px;
+  --text-display-lg-mobile--line-height: 46px;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 500;
+
+  --text-headline-lg: 50px;
+  --text-headline-lg--line-height: 54px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-lg-mobile: 34px;
+  --text-headline-lg-mobile--line-height: 38px;
+  --text-headline-lg-mobile--letter-spacing: -0.015em;
+  --text-headline-lg-mobile--font-weight: 500;
+
+  --text-headline-md: 36px;
+  --text-headline-md--line-height: 40px;
+  --text-headline-md--letter-spacing: -0.015em;
+  --text-headline-md--font-weight: 500;
+
+  --text-title-lg: 19px;
+  --text-title-lg--line-height: 27px;
+  --text-title-lg--letter-spacing: -0.015em;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 23px;
+  --text-title-md--letter-spacing: -0.01em;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0.005em;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14.5px;
+  --text-body-md--line-height: 23px;
+  --text-body-md--letter-spacing: 0.005em;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0.01em;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 14px;
+  --text-mono-sm--letter-spacing: 0.06em;
+  --text-mono-sm--font-weight: 500;
+
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 450ms;
+  --transition-duration-surface-exit: 200ms;
+
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
-/* Optical text rendering & studio surface discipline */
-html {
+body {
+  font-feature-settings: "kern" 1, "liga" 1;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scrollbar-color: #C3C6D7 #FAF8FF;
 }
 
-html.dark {
-  scrollbar-color: #434655 #11131B;
+/* Silver & Gold Premium Editorial Typography */
+.text-metallic-hero {
+  background-image: linear-gradient(
+    118deg,
+    #161822 0%,
+    #3c4256 32%,
+    #8e6a26 62%,
+    #b58c3e 80%,
+    #232634 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.dark .text-metallic-hero {
+  background-image: linear-gradient(
+    118deg,
+    #ffffff 0%,
+    #d7dce8 28%,
+    #f5e1b5 58%,
+    #d2aa5e 82%,
+    #f6ebd4 100%
+  );
+  filter: drop-shadow(0 2px 18px rgba(212, 175, 106, 0.16));
 }
 
-::-webkit-scrollbar-track {
-  background: #FAF8FF;
+.text-silver-sheen {
+  background-image: linear-gradient(
+    125deg,
+    #141620 0%,
+    #3f4558 54%,
+    #876424 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.05em;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #C3C6D7;
-  border: 2px solid #FAF8FF;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #737686;
-}
-
-html.dark ::-webkit-scrollbar-track {
-  background: #11131B;
-}
-
-html.dark ::-webkit-scrollbar-thumb {
-  background: #434655;
-  border-color: #11131B;
-}
-
-html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #8D90A0;
-}
-
-.dark body {
-  letter-spacing: 0.006em;
-}
-
-/* Subtle architectural ruler tick pattern for timeline track headers */
-.timeline-ruler {
-  background-image: repeating-linear-gradient(
-    to right,
-    currentColor 0px,
-    currentColor 1px,
-    transparent 1px,
-    transparent 24px
+.dark .text-silver-sheen {
+  background-image: linear-gradient(
+    125deg,
+    #f7f9fd 0%,
+    #ccd2e2 56%,
+    #e6cb91 100%
   );
 }
 
-/* Subtle matte studio vignette on media frames */
-.frame-matte {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+.text-gold-foil {
+  background-image: linear-gradient(
+    115deg,
+    #785619 0%,
+    #b58833 50%,
+    #694a15 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}
+
+.dark .text-gold-foil {
+  background-image: linear-gradient(
+    115deg,
+    #fdf3dc 0%,
+    #e8c780 48%,
+    #c79a48 78%,
+    #f5e2b8 100%
+  );
+}
+
+.text-gold-label {
+  color: var(--color-gold-light);
+}
+
+.dark .text-gold-label {
+  color: var(--color-gold-dark);
+}
+
+.border-gold-accent {
+  border-color: rgba(154, 114, 41, 0.45);
+}
+
+.dark .border-gold-accent {
+  border-color: rgba(219, 184, 113, 0.45);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes playheadSweep {
-  0%, 100% {
+  0% {
     transform: translateX(0px);
   }
-  50% {
-    transform: translateX(108px);
+  100% {
+    transform: translateX(220px);
   }
 }
 
 @keyframes wavePulse {
-  0%, 100% {
-    transform: scaleY(0.32);
+  0%,
+  100% {
+    transform: scaleY(0.4);
   }
   50% {
     transform: scaleY(1);
   }
 }
 
-@keyframes portalSlide {
-  0%, 100% {
-    transform: translateX(0px);
-    opacity: 0.9;
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
   }
-  50% {
-    transform: translateX(10px);
-    opacity: 1;
+  100% {
+    transform: translateX(200%);
   }
 }
 
-.playhead-animate {
-  animation: playheadSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.hero-enter {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 160ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.playhead-sweep {
+  animation: playheadSweep 6s linear infinite;
+}
+
+.playhead-sweep.is-paused {
+  animation-play-state: paused;
 }
 
 .wave-bar {
   transform-origin: bottom;
-  animation: wavePulse 1.45s ease-in-out infinite;
+  animation: wavePulse 1.5s ease-in-out infinite;
 }
 
-.portal-drift {
-  animation: portalSlide 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+.wave-bar.is-paused {
+  animation-play-state: paused;
+}
+
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(244, 223, 176, 0.24), transparent);
+  animation: shimmerSlide 2.6s ease-in-out infinite;
 }
 
 .card-lift {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
 }
 
 .card-lift:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .playhead-animate,
+  .hero-enter,
+  .playhead-sweep,
   .wave-bar,
-  .portal-drift {
+  .shimmer-bar::after {
     animation: none !important;
   }
   .card-lift:hover {
     transform: none !important;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --scrollbar-track: var(--color-light-surface-container-low);
+  --scrollbar-thumb: var(--color-light-outline-variant);
+  --scrollbar-thumb-hover: var(--color-light-outline);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --scrollbar-track: var(--color-dark-surface);
+  --scrollbar-thumb: var(--color-dark-surface-container-highest);
+  --scrollbar-thumb-hover: var(--color-dark-outline-variant);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
   }
 }

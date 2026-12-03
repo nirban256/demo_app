@@ -1,5 +1,5 @@
-import CardboardApp from "@/components/CardboardApp";
+import { CutlineApp } from '@/components/CutlineApp';
 
 export default function HomePage() {
-  return <CardboardApp />;
+  return <CutlineApp />;
 }
