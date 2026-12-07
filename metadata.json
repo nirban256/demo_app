@@ -1,6 +1,6 @@
 {
-  "name": "Cutline Studio",
-  "description": "Direct video at the speed of thought. Assemble timelines, score rhythm, and ship 4K masters from a single prompt.",
+  "name": "Marrow",
+  "description": "Marrow is an AI video editor. Describe the edit, your agent cuts it on a real timeline, and Marrow reviews the result.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050507;
+  --color-fg: #f1f0ee;
+  --color-mut: #8c8c96;
+  --color-line: #1d1d25;
+  --color-line-strong: #2b2b36;
+  --color-card: #0d0d12;
+  --color-acc: #e8d9b8;
+  --color-ink: #17140d;
+
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+    scroll-behavior: smooth;
+    background-color: #050507;
+  }
+
+  body {
+    margin: 0;
+    background-color: #050507;
+    color: #f1f0ee;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: #050507;
+    z-index: 30;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e8d9b8;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  em {
+    font-style: italic;
+    color: inherit;
+  }
+}
+
+/* Marquee mask and infinite track animation */
+.marrow-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes marrow-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marrow-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marrow-mq 70s linear infinite;
+}
+
+.marrow-track-reverse {
+  animation-direction: reverse;
+}
+
+.marrow-marquee-mask:hover .marrow-track {
+  animation-play-state: paused;
+}
+
+/* Stylized fallback scene backdrop matching original Marrow visuals */
+.marrow-scene {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 72% 34%, #ffe2b0 0 7%, rgba(255, 226, 176, 0) 8%),
+    radial-gradient(circle at 32% 50%, #1a1816 0 5.5%, transparent 6%),
+    radial-gradient(ellipse 14% 22% at 32% 82%, #1a1816 0 98%, transparent 100%),
+    linear-gradient(180deg, #5d86c0 0, #f0a77e 58%, #33452f 58%, #18231c 100%);
+}
+
+.marrow-scene-vertical {
+  aspect-ratio: 9 / 16;
+  background:
+    radial-gradient(circle at 50% 34%, #1a1816 0 9%, transparent 10%),
+    radial-gradient(ellipse 28% 18% at 50% 62%, #1a1816 0 98%, transparent 100%),
+    linear-gradient(180deg, #5d86c0 0, #f0a77e 58%, #33452f 58%, #18231c 100%);
+}
+
+/* Checkmark list styling matching original pricing card */
+.marrow-check-item {
+  padding-left: 26px;
+  position: relative;
+}
+
+.marrow-check-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 12px;
+  height: 6px;
+  border-left: 2px solid #e8d9b8;
+  border-bottom: 2px solid #e8d9b8;
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marrow-track {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
